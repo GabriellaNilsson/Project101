@@ -34,6 +34,7 @@ namespace Project101
                 {
                     case "1":
                         Console.Clear();
+                        Console.WriteLine("=== Play ===\n");
                         Console.WriteLine("Play - Under construction");
                         Console.WriteLine("You have to have created a character to play");
                         Console.WriteLine("\nPress any key to return to menu...");
@@ -42,7 +43,7 @@ namespace Project101
 
                     case "2":
                         Console.Clear();
-                        Console.WriteLine("Create character");
+                        Console.WriteLine("=== Character creation ===\n");
                         Character.CreateCharacter();
                         Console.WriteLine("\nPress any key to return to menu...");
                         Console.ReadKey();
@@ -50,9 +51,8 @@ namespace Project101
 
                     case "3":
                         Console.Clear();
-                        Console.WriteLine("Your character - Under construction\n");
-                        Character.DisplayCharacters();
-                        // Kalla på metod som visar en lista på alla characters
+                        Console.WriteLine("=== Your characters ===\n");
+                        Character.DisplayCharacter();
                         Console.WriteLine("\nPress any key to return to menu...");
                         Console.ReadKey();
                         break;
@@ -68,7 +68,8 @@ namespace Project101
                             Console.WriteLine("1. Show Companions");
                             Console.WriteLine("2. Show Classes");
                             Console.WriteLine("3. Show Races");
-                            Console.WriteLine("4. Return to Main Menu");
+                            Console.WriteLine("4. Create companion");
+                            Console.WriteLine("5. Return to Main Menu");
 
                             Console.Write("\nChoose an option: ");
                             string loreChoice = Console.ReadLine();
@@ -77,8 +78,8 @@ namespace Project101
                             {
                                 case "1":
                                     Console.Clear();
-                                    CompanionManager.DisplayCompanions();
-                                    Console.WriteLine("Under constuction");
+                                    Console.WriteLine("=== Companions ===\n");
+                                    Companions.DisplayCompanions();
                                     Console.WriteLine("\nPress any key to return to menu...");
                                     Console.ReadKey();
                                     break;
@@ -98,6 +99,14 @@ namespace Project101
                                     break;
 
                                 case "4":
+                                    Console.Clear();
+                                    Console.WriteLine("=== Companion creation ===\n");
+                                    Companions.CreateCompanion();
+                                    Console.WriteLine("Press any key to return to menu...");
+                                    Console.ReadKey();
+                                    break;
+
+                                case "5":
                                     inLoreMenu = false;
                                     break;
 
@@ -111,6 +120,7 @@ namespace Project101
 
                     case "5":
                         Console.Clear();
+                        Console.WriteLine("=== Batlle - mini games ===\n");
                         Console.WriteLine("Start battle (p vs p)- Under construction");
                         Console.WriteLine("\nPress any key to return to menu...");
                         Console.ReadKey();

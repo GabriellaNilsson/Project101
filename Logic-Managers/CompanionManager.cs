@@ -1,4 +1,5 @@
 ﻿using Project101.Entities;
+using Project101.Logic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,17 +26,14 @@ namespace Project101.Logic_Managers
             return Companions.FirstOrDefault(r => r.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }
 
-        public static void DisplayCompanions()
+        public static void DeleteCompanion()
         {
-            Console.WriteLine("=== Companions ===\n");
 
-            for (int i = 0; i < Companions.Count; i++)
-            {
-                var companion = Companions[i];
-                Console.WriteLine($"{i + 1,2}. {companion.Name,-20}  Description: {companion.Description}");
-            }
+        }
 
-            Console.WriteLine();
+        public static void EditCompanion()
+        {
+
         }
     }
 }

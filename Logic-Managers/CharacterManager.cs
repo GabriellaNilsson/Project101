@@ -14,7 +14,9 @@ namespace Project101.Logic_Managers
         private const string FilePath = "characters.json";
         private const int MaxCharacters = 3;
 
-        
+        public static void DeleteCharater()
+        {
 
+        }
     }
 }

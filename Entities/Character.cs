@@ -21,7 +21,7 @@ namespace Project101.Entities
         //public int TotalHealth => Class.BaseHealth + Race.StrengthModifier * 2;
         //public int TotalMana => Class.Mana + Race.IntelligenceModifier * 2;
 
-        public Character() { }
+        public static List<Character> AllCharacters{ get; } = new List<Character>();
 
         public Character(int id, string characterName, Race race, Classes characterClass/*, Stats stats*/)
         {
@@ -62,7 +62,8 @@ namespace Project101.Entities
 
             //Console.WriteLine("\nChoose stats: ");
 
-            var character = new Character(1, name, selectedRace, selectedClass);
+            var character = new Character(AllCharacters.Count + 1, name, selectedRace, selectedClass);
+            AllCharacters.Add(character);
 
             string savePath = $"{name}.json";
             character.SaveCharacter(savePath);
@@ -70,7 +71,7 @@ namespace Project101.Entities
             try
             {
                 character.SaveCharacter(savePath);
-                Console.WriteLine($"\nCharacter saved");
+                Console.WriteLine($"\nCharacter successfully saved!");
             }
             catch (Exception ex)
             {
@@ -85,15 +86,23 @@ namespace Project101.Entities
             File.WriteAllText(filePath, json);
         }
 
-        public static void DisplayCharacters()
+        public static void DisplayCharacter()
         {
+            if (AllCharacters.Count == 0)
+            {
+                Console.WriteLine("No characters created yet.\n");
+                return;
+            }
 
+            Console.WriteLine("=== Characters ===\n");
+
+            for (int i = 0; i < AllCharacters.Count; i++)
+            {
+                var character = AllCharacters[i];
+                Console.WriteLine($"{i + 1,2}. {character.CharacterName,-20}  Race: {character.Race.RaceName,-10}  Class: {character.Class.Name,-10}");
+            }
+
+            Console.WriteLine();
         }
-
-        public static void DeleteCharater()
-        {
-
-        }
-
     }
 }
